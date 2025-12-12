@@ -1,25 +1,26 @@
-import logo from './logo.svg';
-import './App.css';
+import { useState } from "react";
+import Form from "./components/form/Form";
+import Tasks from "./components/form/Tasks";
 
-function App() {
+export default function App(){
+  const [aluno, setAluno] = useState('José Thiago');
+
+  function handleChangeName(name){
+    setAluno(name);
+  }
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div>
+      <h1>Hello, Fullstack Pro!</h1>
+
+      <h2>Aluno: {aluno}</h2>
+      <button onClick={ () => handleChangeName('AMANDA') }>Alterar Nome</button>
+
+      <br /> <br />
+
+      <Form />
+      <br /> <br />
+      <Tasks />
     </div>
   );
 }
-
-export default App;
